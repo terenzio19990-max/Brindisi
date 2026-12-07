@@ -274,10 +274,9 @@ let me=ls.get('br:me',null);                  // {id,name,room}
 const blank=()=>({logs:[],drinks:[],hidden:[],v:0});
 let mine=Object.assign(blank(),ls.get('br:mine',{}));
 let others={};
-let bIdx=ls.get('br:broker',0)|0;if(!BROKERS[bIdx])bIdx=0;
-let client=null,netState='try',pubT=null,range='all',editing=false,feedSeen=Date.now();
+let conns=[],netState='try',pubT=null,cacheT=null,range='all',editing=false,feedSeen=Date.now();
 
-const states=()=>{const o=Object.assign({},others);if(me&&!me.guest)o[me.id]=Object.assign({},mine,{who:{id:me.id,name:me.name}});return o};
+const states=()=>{const o={};for(const[k,v]of Object.entries(others))if(v&&!v.removed)o[k]=v;if(me&&!me.guest)o[me.id]=Object.assign({},mine,{who:{id:me.id,name:me.name}});return o};
 const players=()=>Object.values(states()).filter(s=>s&&s.who&&s.who.name).map(s=>s.who);
 const nameOf=id=>{const s=states()[id];return s&&s.who?s.who.name:'?'};
 function colorOf(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLS[h%COLS.length]}
@@ -310,7 +309,13 @@ function ranked(filter){const t=totals(filter);return{t,ps:players().slice().sor
 function save(){mine.v=Date.now();ls.set('br:mine',mine);clearTimeout(pubT);pubT=setTimeout(publish,250);render()}
 const room=()=>(me&&me.room||'brindisi').toLowerCase().replace(/[^a-z0-9_-]/g,'')||'brindisi';
 const topic=id=>`${BASE}/${room()}/s/${id}`;
-function publish(){if(!client||!me||me.guest||netState!=='on')return;try{client.publish(topic(me.id),JSON.stringify(Object.assign({},mine,{who:{id:me.id,name:me.name}})),{retain:true,qos:1})}catch(e){}}
+const myState=()=>JSON.stringify(Object.assign({},mine,{who:{id:me.id,name:me.name}}));
+function pubTo(k,id,payload){if(k.ok)try{k.c.publish(topic(id),payload,{retain:true,qos:1})}catch(e){}}
+function publish(){if(!me||me.guest)return;const pl=myState();conns.forEach(k=>pubTo(k,me.id,pl))}
+/* copia locale di tutti: se un server perde i dati, i giocatori restano */
+const cacheKey=()=>'br:others:'+room();
+function saveCache(){clearTimeout(cacheT);cacheT=setTimeout(()=>{if(me&&!me.guest)ls.set(cacheKey(),others)},400)}
+function loadCache(){others=Object.assign({},ls.get(cacheKey(),{}));if(me)delete others[me.id]}
 
 /* ---------- bere ---------- */
 function drink(d){if(isClosed()){toast('La classifica è chiusa');return}
@@ -319,28 +324,53 @@ function drink(d){if(isClosed()){toast('La classifica è chiusa');return}
   const h=$('#hero .pts');if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}
   toast(d.c==='acqua'?`Acqua: ${fmt(WATER)} punti`:`${d.n}: +${fmt(p)} punti`,'Annulla',()=>{const i=mine.logs.indexOf(l);if(i>=0){mine.logs.splice(i,1);save()}})}
 
-/* ---------- rete ---------- */
-function setNet(s,txt){netState=s;$('#dot').className='dot '+s;$('#net').textContent=txt}
+/* ---------- rete ----------
+   Ogni telefono sta su tutti e tre i server insieme: pubblica lì il proprio stato,
+   unisce quello che arriva (vince la versione più recente) e rimette sui server
+   chi manca, così nessuno sparisce se un server perde i dati o un telefono è lento. */
+function setNet(){if(!me)return;const on=conns.filter(k=>k.ok).length;
+  netState=on?'on':(conns.length?'try':'off');$('#dot').className='dot '+netState;
+  $('#net').textContent=!window.mqtt&&window.__mqttDone?'Senza rete · solo questo telefono':on?`In linea · ${on}/${BROKERS.length} server`:'Mi collego…'}
+function disconnect(){conns.forEach(k=>{k.dead=1;try{k.c.end(true)}catch(e){}});conns=[]}
 function connect(){
   if(!me)return;
-  if(!window.mqtt){if(!window.__mqttDone){setNet('try','Carico…');window.addEventListener('mqtt-ready',connect,{once:true});return}setNet('off','Senza rete · solo questo telefono');return}
-  try{client&&client.end(true)}catch(e){}
-  const b=BROKERS[bIdx];setNet('try','Mi collego a '+b.n+'…');
-  let ok=false;const c=window.mqtt.connect(b.u,{clientId:'br_'+me.id+'_'+rnd(1e6),clean:true,connectTimeout:8000,reconnectPeriod:4000,keepalive:30});
-  client=c;
-  const fail=setTimeout(()=>{if(!ok&&client===c){bIdx=(bIdx+1)%BROKERS.length;connect()}},10000);
-  c.on('connect',()=>{ok=true;clearTimeout(fail);if(client!==c)return;setNet('on','In linea · '+b.n);ls.set('br:broker',bIdx);c.subscribe(`${BASE}/${room()}/s/+`,{qos:1});publish()});
-  c.on('reconnect',()=>{if(ok&&client===c)setNet('try','Riconnessione…')});
-  c.on('offline',()=>{if(client===c)setNet('off','Offline · riprovo')});
-  c.on('error',()=>{});
-  c.on('message',(t,buf)=>{if(client!==c)return;const id=t.split('/').pop();const raw=String(buf||'');
-    if(!raw){if(id!==me.id){delete others[id];render();if(me.guest)oldList()}return}
-    let s;try{s=JSON.parse(raw)}catch(e){return}
-    if(id===me.id)return;
-    const prev=others[id];others[id]=s;
-    if(prev&&s.who){const n=(s.logs||[]).filter(x=>x.t>feedSeen&&!(prev.logs||[]).some(y=>y.t===x.t));if(n.length){const x=n[n.length-1];toast(x.c==='acqua'?`${s.who.name} beve acqua`:`${s.who.name}: ${x.n}`)}}
-    render();if(me.guest)oldList()});
+  if(!window.mqtt){if(!window.__mqttDone){$('#net').textContent='Carico…';window.addEventListener('mqtt-ready',connect,{once:true});return}setNet();return}
+  disconnect();
+  conns=BROKERS.map(b=>{const k={b,ok:false,seen:new Set(),dead:0};
+    const c=window.mqtt.connect(b.u,{clientId:'br_'+me.id+'_'+rnd(1e6),clean:true,connectTimeout:15000,reconnectPeriod:5000,keepalive:30});k.c=c;
+    c.on('connect',()=>{if(k.dead)return;k.ok=true;k.seen=new Set();setNet();c.subscribe(`${BASE}/${room()}/s/+`,{qos:1});publish();
+      clearTimeout(k.rt);k.rt=setTimeout(()=>relay(k),7000)});
+    c.on('close',()=>{if(k.dead)return;k.ok=false;setNet()});
+    c.on('offline',()=>{if(k.dead)return;k.ok=false;setNet()});
+    c.on('error',()=>{});
+    c.on('message',(t,buf)=>{if(!k.dead)incoming(k,t.split('/').pop(),String(buf||''))});
+    return k});
+  setNet();
 }
+/* chi c'è nella copia locale ma non su questo server viene ripubblicato lì */
+function relay(k,all){if(!k.ok||!me||me.guest)return;if(all)pubTo(k,me.id,myState());for(const[id,st]of Object.entries(others))if(id!==me.id&&st&&(all||!k.seen.has(id)))pubTo(k,id,JSON.stringify(st))}
+/* è comparso un telefono nuovo: gli rimando tutti, con un piccolo ritardo diverso per telefono */
+function relaySoon(k){clearTimeout(k.ft);k.ft=setTimeout(()=>relay(k,true),1500+rnd(2500))}
+function incoming(k,id,raw){
+  k.seen.add(id);
+  if(!raw)return; /* messaggi vuoti (vecchia rimozione) ignorati: si toglie solo con la rimozione esplicita */
+  let s;try{s=JSON.parse(raw)}catch(e){return}
+  if(!s||typeof s!=='object')return;const v=+s.v||0;
+  if(me&&!me.guest&&id===me.id){
+    if(v<=(mine.v||0))return;
+    if(s.removed){mine.v=Date.now();publish();return}  /* mi hanno tolto per sbaglio: rientro */
+    /* stesso profilo su due telefoni: unisco */
+    const lt=new Set(mine.logs.map(l=>l.t));(s.logs||[]).forEach(l=>{if(!lt.has(l.t))mine.logs.push(l)});mine.logs.sort((a,b)=>a.t-b.t);
+    const di=new Set(mine.drinks.map(d=>d.id));(s.drinks||[]).forEach(d=>{if(!di.has(d.id))mine.drinks.push(d)});
+    mine.hidden=[...new Set(mine.hidden.concat(s.hidden||[]))];save();return}
+  const cur=others[id];
+  if(cur&&(+cur.v||0)>v){if(k.ok&&!(me&&me.guest))pubTo(k,id,JSON.stringify(cur));return} /* il server ha una versione vecchia: la aggiorno */
+  if(cur&&(+cur.v||0)===v)return;
+  if(!cur&&k.ok)relaySoon(k);
+  others[id]=s;saveCache();
+  if(cur&&!cur.removed&&s.who&&!s.removed){const n=(s.logs||[]).filter(x=>x.t>feedSeen&&!(cur.logs||[]).some(y=>y.t===x.t));if(n.length){const x=n[n.length-1];toast(x.c==='acqua'?`${s.who.name} beve acqua`:`${s.who.name}: ${x.n}`)}}
+  scheduleRender();if(me&&me.guest)oldList()}
+let rT=null;function scheduleRender(){clearTimeout(rT);rT=setTimeout(render,60)}
 
 /* ---------- interfaccia ---------- */
 let tT=null,tFn=null;
@@ -463,35 +493,36 @@ $('#gear').addEventListener('click',()=>{const ps=players();
   openSheet(`<div class="sh-top"><h2>Impostazioni</h2>${X}</div>
   <label class="field"><span>Il tuo nome</span><input id="sName" maxlength="16" value="${esc(me.name)}"></label>
   <label class="field"><span>Codice della compagnia</span><input id="sRoom" maxlength="24" autocapitalize="none" value="${esc(me.room)}"></label>
-  <label class="field"><span>Server</span><select id="sBr">${BROKERS.map((b,i)=>`<option value="${i}" ${i===bIdx?'selected':''}>${b.n}</option>`).join('')}</select></label>
-  <p class="small" style="margin-top:-4px">Tutti e nove devono stare sullo stesso server e sullo stesso codice. Se qualcuno non vede gli altri, controllate qui.</p>
+  <p class="small" style="margin-top:-4px">Tutti devono avere lo stesso codice. Server collegati: ${conns.filter(k=>k.ok).map(k=>k.b.n).join(', ')||'nessuno'}.</p>
   <button class="big-btn b-gold" id="sSave">Salva</button>
   <div class="row2"><button class="big-btn b-ghost" id="sRest">Rimetti gli alcolici tolti</button></div>
   <h3 style="font-size:22px;margin:22px 0 8px">Togli dalla classifica</h3>
   <div class="list">${ps.filter(p=>p.id!==me.id).map(p=>`<button class="row" data-rm="${esc(p.id)}">${av(p)}<span class="nm">${esc(p.name)}<small>Per doppioni o prove</small></span><span class="small">Togli</span></button>`).join('')||'<div class="empty">Ci sei solo tu.</div>'}</div>
-  <div class="row2"><button class="big-btn b-ghost" id="sZero">Cancella le mie bevute</button></div>`);
-  $('#sSave').onclick=()=>{const n=$('#sName').value.trim().slice(0,16),r=$('#sRoom').value.trim().toLowerCase().slice(0,24)||'brindisi',b=+$('#sBr').value;
-    const re=r!==me.room||b!==bIdx;if(n)me.name=n;me.room=r;bIdx=b;ls.set('br:me',me);ls.set('br:broker',bIdx);if(re){others={};connect()}save();closeSheet();toast('Salvato')};
+  <div class="row2"><button class="big-btn b-ghost" id="sZero">Cancella le mie bevute</button></div>
+  <p class="small" style="text-align:center;margin-top:16px">Versione 2 · sincronizzazione su tre server</p>`);
+  $('#sSave').onclick=()=>{const n=$('#sName').value.trim().slice(0,16),r=$('#sRoom').value.trim().toLowerCase().slice(0,24)||'brindisi',re=r!==me.room;
+    if(n)me.name=n;me.room=r;ls.set('br:me',me);if(re){loadCache();connect()}save();closeSheet();toast('Salvato')};
   $('#sRest').onclick=()=>{mine.hidden=[];save();toast('Rimessi quelli tolti da te')};
   $('#sZero').onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tocca ancora: cancella tutto';return}mine.logs=[];save();closeSheet();toast('Bevute cancellate')};
   $('#sheetBody').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.querySelector('.small').textContent='Conferma';return}
-    const id=b.dataset.rm;try{client&&client.publish(topic(id),'',{retain:true,qos:1})}catch(e){}delete others[id];render();b.remove()}});
+    const id=b.dataset.rm,tomb={removed:1,v:Date.now()};others[id]=tomb;saveCache();const pl=JSON.stringify(tomb);conns.forEach(k=>pubTo(k,id,pl));render();b.remove()}});
 
 /* ---------- ingresso ---------- */
 function oldList(){const ps=players();$('#gOld').innerHTML=ps.length?'<div class="small">Tocca il tuo nome</div>'+ps.map(p=>`<button class="row" data-ad="${esc(p.id)}">${av(p)}<span class="nm">${esc(p.name)}</span></button>`).join(''):`<div class="empty">${netState==='on'?'Nessuno ancora su questo codice.':'Cerco la compagnia…'}</div>`}
 $('#gFind').addEventListener('click',()=>{const r=($('#gRoom').value.trim().toLowerCase()||'brindisi').slice(0,24);me={id:'guest',guest:1,name:'',room:r};others={};connect();oldList();setTimeout(oldList,3000)});
 $('#gOld').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const id=b.dataset.ad,s=others[id];if(!s||!s.who)return;
-  me={id,name:s.who.name,room:me.room};delete others[id];mine=Object.assign(blank(),s);delete mine.who;ls.set('br:me',me);
+  me={id,name:s.who.name,room:me.room};delete others[id];mine=Object.assign(blank(),s);delete mine.who;ls.set('br:me',me);ls.set(cacheKey(),others);
   $('#gate').classList.remove('on');connect();save();toast('Bentornato, '+me.name)});
 $('#gGo').addEventListener('click',()=>{const n=$('#gName').value.trim().slice(0,16);if(!n){$('#gName').focus();toast('Scrivi il tuo nome');return}
   const r=($('#gRoom').value.trim().toLowerCase()||'brindisi').slice(0,24);
-  me={id:Date.now().toString(36)+rnd(1e6).toString(36),name:n,room:r};ls.set('br:me',me);mine=blank();$('#gate').classList.remove('on');connect();save()});
+  me={id:Date.now().toString(36)+rnd(1e6).toString(36),name:n,room:r};ls.set('br:me',me);mine=blank();loadCache();$('#gate').classList.remove('on');connect();save()});
 
 garland();
-if(me){render();connect()}else $('#gate').classList.add('on');
+if(me){loadCache();render();connect()}else $('#gate').classList.add('on');
 setInterval(()=>{if(me&&!me.guest)$('#count').textContent=countdown()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&!me.guest){render();if(client&&!client.connected)try{client.reconnect()}catch(e){}}});
-window.__br={states,totals,players,catalog,drink,get mine(){return mine},get me(){return me},_inject(id,s){others[id]=s;render()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&!me.guest){render();conns.forEach(k=>{if(!k.c.connected)try{k.c.reconnect()}catch(e){}});publish()}});
+setInterval(()=>{if(me&&!me.guest&&!document.hidden){publish();conns.forEach(k=>relay(k,true))}},120000);
+window.__br={states,totals,players,catalog,drink,get mine(){return mine},get me(){return me},_inject(id,s){others[id]=s;render()},get conns(){return conns},get others(){return others}};
 }
 </script>
 </body>
