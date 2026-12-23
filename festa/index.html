@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a50f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Auguri Terenzio">
+<meta name="robots" content="noindex">
+<title>Auguri Terenzio! Il gioco della festa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#0e3b2d;--g2:#164a39;--g3:#2a6450;--dk:#08241b;--r:#a50f24;--r2:#c9203a;--s:#fbf8f0;--m:#b9d0c4;--o:#f4c552;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--h:"Abril Fatface",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--g);color:var(--s);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+.w{max-width:560px;margin:0 auto;padding:0 16px}
+header{position:relative;background:var(--r);padding:calc(var(--st) + 18px) 0 46px;overflow:hidden}
+header .snow{position:absolute;inset:0;width:100%;height:100%}
+header .drift{position:absolute;left:0;bottom:-1px;width:100%;height:30px;display:block}
+header .w{position:relative}
+.hd{display:flex;gap:10px;align-items:flex-start}.hd h1{flex:1;font-size:clamp(38px,11vw,52px);line-height:.95}
+.ic{flex:none;width:44px;height:44px;border-radius:50%;background:#0003;display:grid;place-items:center;font-weight:900;font-size:20px}
+.me{display:flex;align-items:flex-end;gap:14px;margin-top:14px}
+.me .p{font-family:var(--h);font-size:64px;line-height:.85;color:var(--o)}
+.me div{font-weight:600;font-size:15px;line-height:1.35}
+.net{font-size:13px;margin-top:10px;opacity:.95}
+.lights{display:block;width:100%;height:44px;margin:4px 0 6px}
+main{padding-bottom:calc(var(--sb) + 104px)}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:32px;color:var(--o);margin:6px 0 10px}
+.note{color:var(--m);font-size:15px;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 15px;border-radius:99px;background:var(--g2);font-weight:700;font-size:15px}
+.chips .on{background:var(--o);color:var(--dk)}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.d{position:relative;text-align:left;background:var(--g2);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.d:active{background:var(--g3)}
+.d h3{font-size:20px;overflow-wrap:anywhere}.d small{color:var(--m);font-size:13.5px;line-height:1.3}
+.d .ok{position:absolute;right:10px;top:10px;background:var(--o);color:var(--dk);border-radius:99px;font-size:12.5px;font-weight:800;padding:3px 9px}
+.gl{position:relative;flex:none;width:58px;height:98px}
+.gl i{position:absolute;inset:0;background:var(--s);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.gl u{position:absolute;left:3.5px;right:3.5px;top:0;bottom:4px;background:var(--g3);clip-path:polygon(0 0,100% 0,83% 100%,17% 100%);padding-top:11px;display:flex;flex-direction:column-reverse;text-decoration:none}
+.gl s{position:absolute;width:14px;height:14px;border-radius:3px;background:#fff9}
+.gl em{position:absolute;right:-9px;top:-7px;width:25px;height:25px;border-radius:50%;background:#fff6d6;border:4px solid}
+.gl.big{transform:scale(1.55);transform-origin:0 0;margin:0 52px 56px 0}
+.b{width:100%;min-height:54px;border-radius:16px;font-weight:800;font-size:17px;padding:10px 16px;background:var(--o);color:var(--dk)}
+.b.red{background:var(--r2);color:#fff}.b.gh{background:var(--g3);color:var(--s)}.b:disabled{opacity:.55}
+.b+.b{margin-top:10px}
+.cd{background:var(--s);color:var(--g);border-radius:20px;padding:18px;margin-bottom:14px}
+.cd h3{font-size:25px;margin-bottom:6px}.cd .pt{float:right;background:var(--r);color:#fff;border-radius:99px;font-weight:800;padding:4px 11px;font-size:14px;margin-left:8px}
+.cd .rw{display:flex;gap:8px;margin-top:14px}.cd .rw button{margin:0;min-height:48px;font-size:16px}.cd .gh{background:#dfe8e0;color:var(--g)}.cd .red{flex:1.5}.cd .gh{flex:1}
+.pan{background:var(--r);border-radius:20px;padding:18px;margin-bottom:16px}.pan h3{font-size:27px;margin-bottom:6px}.pan p{margin-bottom:14px}
+.row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--g3)}
+.row .n{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.row .n small{display:block;font-weight:500;color:var(--m);font-size:14px}
+.row .x{width:24px;font-weight:800;color:var(--m);text-align:right}.row b{font-family:var(--h);font-weight:400;font-size:27px;color:var(--o)}
+.row.my .n{color:var(--o)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-bottom:14px;text-align:center;font-weight:700;font-size:15px}
+.pod>div{min-width:0}.pod .av{margin:0 auto 5px;width:50px;height:50px}.pod span:not(.av){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .k{border-radius:14px 14px 0 0;margin-top:6px;font-family:var(--h);font-size:30px;font-weight:400;display:flex;flex-direction:column;justify-content:center;line-height:1}
+.pod .k small{font:700 13px Archivo;margin-top:4px}
+.emp{padding:20px;border-radius:16px;background:var(--g2);color:var(--m);text-align:center}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--dk);padding:7px 8px calc(var(--sb) + 7px);display:flex;justify-content:center;gap:4px}
+nav button{flex:1;max-width:130px;min-height:54px;border-radius:14px;font-weight:700;font-size:13px;color:var(--m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav .on{color:var(--o);background:var(--g)}
+.scr{position:fixed;inset:0;z-index:40;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s}.scr.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;z-index:50;left:0;right:0;bottom:0;max-width:600px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--g);border-radius:24px 24px 0 0;padding:18px 18px calc(var(--sb) + 22px);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.sh.on{transform:none;visibility:visible}
+.sh .t{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.sh .t h2{flex:1;font-size:36px;margin:4px 0 0}
+.ing{list-style:none;margin:0;padding:0;font-size:18px;font-weight:600}.ing li{display:flex;gap:9px;align-items:baseline;padding:3px 0}
+.ing i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--s)}.ing b{min-width:27px;color:var(--o);font-weight:900}.ing small{color:var(--m);font-weight:500}
+.how{background:var(--s);color:var(--g);border-radius:18px;padding:16px 18px;margin:16px 0}.how h3{font-size:23px;margin-bottom:8px}
+.how ol{margin:0;padding:0 0 0 24px;font-size:17px}.how li{padding:4px 0 4px 4px}.how li::marker{font-weight:900;color:var(--r)}
+.st{display:flex;align-items:center;gap:2px;margin:14px 0 4px}.st span{flex:1;font-weight:700}.st button{width:44px;height:44px;font-size:28px;color:var(--g3);line-height:1}.st .on{color:var(--o)}
+.hint{font-size:14.5px;color:var(--m);margin:8px 0 12px}
+.f{display:block;font-weight:700;margin-bottom:12px}.f input{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--g3);background:var(--dk);color:var(--s)}
+.ck{display:flex;gap:12px;align-items:center;background:var(--g2);border-radius:14px;padding:12px 14px;font-weight:600;margin-bottom:14px}.ck input{width:26px;height:26px;accent-color:var(--o);flex:none}
+.gate{position:fixed;inset:0;z-index:60;background:var(--r);overflow-y:auto;display:none}.gate.on{display:block}
+.gate .w{padding-top:calc(var(--st) + 22px);padding-bottom:calc(var(--sb) + 30px);max-width:460px}.gate h1{font-size:clamp(56px,17vw,76px);line-height:.9}.gate svg{display:block;width:210px;margin:0 auto 14px}
+.gate .lead{font-size:17px;margin:12px 0 18px}.gate .f input{border-color:#0000;background:#6f0617}.gate .ck{background:#7d081a}.gate .gh{background:#7d081a}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qo button{min-height:62px;border-radius:14px;background:var(--g3);font-weight:700;padding:8px}.qo .y{background:var(--o);color:var(--dk)}.qo .no{background:var(--r2)}
+.tm{height:8px;border-radius:9px;background:var(--dk);overflow:hidden;margin:14px 0}.tm i{display:block;height:100%;background:var(--o)}
+.to{position:fixed;z-index:80;left:50%;top:calc(var(--st) + 12px);transform:translate(-50%,-190%);transition:transform .3s;background:var(--s);color:var(--g);border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px #0007;width:max-content;max-width:calc(100vw - 28px);display:flex;gap:12px;align-items:center}.to.on{transform:translate(-50%,0)}.to button{color:var(--r);font-weight:900;min-height:36px}.to button:empty{display:none}
+.rules li{padding:4px 0}.rules{padding-left:20px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><svg class="snow" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="snow"></svg>
+<div class="w"><div class="hd"><h1>Auguri Terenzio!</h1><button class="ic" id="info" aria-label="Regole e impostazioni">?</button></div><div class="me" id="me"></div><div class="net" id="net" role="status">Mi collego…</div></div>
+<svg class="drift" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16Q60 0 120 13T240 12T340 14T400 8V30H0Z" fill="#0e3b2d"/></svg></header>
+<main class="w">
+<svg class="lights" viewBox="0 0 400 44" aria-hidden="true" id="lights"></svg>
+<section class="sec on" id="s-menu"><h2>Il menù</h2><p class="note">Tocca un cocktail per vedere dosi e preparazione.</p><button class="b red" id="rand" style="margin-bottom:14px">Scegli tu per me</button><div class="chips" id="chips"></div><div class="dl" id="dl"></div></section>
+<section class="sec" id="s-sfide"><h2>Sfide</h2><div class="pan" id="quizp"></div><p class="note" id="sfn"></p><div id="sf"></div><div id="sfd"></div></section>
+<section class="sec" id="s-board"><h2>Classifica</h2><div class="pod" id="pod"></div><div id="bd"></div><h2 style="margin-top:28px">Il cocktail della serata</h2><p class="note">Lo decidono le stelle di chi l'ha provato.</p><div id="cb"></div></section>
+<section class="sec" id="s-feed"><h2>La serata</h2><div id="fd"></div></section>
+</main>
+<nav>
+<button class="on" data-t="menu"><svg viewBox="0 0 24 24"><path d="M5 3h14l-2.5 18h-9zM6 9h12"/></svg>Menù</button>
+<button data-t="sfide"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg>Sfide</button>
+<button data-t="board"><svg viewBox="0 0 24 24"><path d="M4 21v-8h5v8M9 21V6h6v15M15 21V11h5v10M3 21h18"/></svg>Classifica</button>
+<button data-t="feed"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Serata</button>
+</nav>
+<div class="scr" id="scr"></div><div class="sh" id="sh" role="dialog" aria-modal="true"></div>
+<div class="to" id="to" role="status"><span></span><button></button></div>
+<div class="gate" id="gate"><div class="w">
+<svg viewBox="0 0 500 540" aria-hidden="true"><path d="M192 86H308C308 128 274 148 250 148C226 148 192 128 192 86Z" fill="#C9485A"></path><path d="M195 99H305C305 128 274 148 250 148C226 148 195 128 195 99Z" fill="#F4511E"></path><path d="M192 86H308C308 128 274 148 250 148C226 148 192 128 192 86Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M250 148V192M224 194H276" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M131 198H247C247 240 213 260 189 260C165 260 131 240 131 198Z" fill="#C9485A"></path><path d="M134 211H244C244 240 213 260 189 260C165 260 134 240 134 211Z" fill="#F5E08C"></path><path d="M131 198H247C247 240 213 260 189 260C165 260 131 240 131 198Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M189 260V304M163 306H215" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M253 198H369C369 240 335 260 311 260C287 260 253 240 253 198Z" fill="#C9485A"></path><path d="M256 211H366C366 240 335 260 311 260C287 260 256 240 256 211Z" fill="#FFD02E"></path><path d="M253 198H369C369 240 335 260 311 260C287 260 253 240 253 198Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M311 260V304M285 306H337" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M70 310H186C186 352 152 372 128 372C104 372 70 352 70 310Z" fill="#C9485A"></path><path d="M73 323H183C183 352 152 372 128 372C104 372 73 352 73 323Z" fill="#6FC3F0"></path><path d="M70 310H186C186 352 152 372 128 372C104 372 70 352 70 310Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M128 372V416M102 418H154" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M192 310H308C308 352 274 372 250 372C226 372 192 352 192 310Z" fill="#C9485A"></path><path d="M195 323H305C305 352 274 372 250 372C226 372 195 352 195 323Z" fill="#F5E08C"></path><path d="M192 310H308C308 352 274 372 250 372C226 372 192 352 192 310Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M250 372V416M224 418H276" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M314 310H430C430 352 396 372 372 372C348 372 314 352 314 310Z" fill="#C9485A"></path><path d="M317 323H427C427 352 396 372 372 372C348 372 317 352 317 323Z" fill="#FF9F2E"></path><path d="M314 310H430C430 352 396 372 372 372C348 372 314 352 314 310Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M372 372V416M346 418H398" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M9 422H125C125 464 91 484 67 484C43 484 9 464 9 422Z" fill="#C9485A"></path><path d="M12 435H122C122 464 91 484 67 484C43 484 12 464 12 435Z" fill="#8CCBB5"></path><path d="M9 422H125C125 464 91 484 67 484C43 484 9 464 9 422Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M67 484V528M41 530H93" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M131 422H247C247 464 213 484 189 484C165 484 131 464 131 422Z" fill="#C9485A"></path><path d="M134 435H244C244 464 213 484 189 484C165 484 134 464 134 435Z" fill="#F5E08C"></path><path d="M131 422H247C247 464 213 484 189 484C165 484 131 464 131 422Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M189 484V528M163 530H215" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M253 422H369C369 464 335 484 311 484C287 484 253 464 253 422Z" fill="#C9485A"></path><path d="M256 435H366C366 464 335 484 311 484C287 484 256 464 256 435Z" fill="#F4511E"></path><path d="M253 422H369C369 464 335 484 311 484C287 484 253 464 253 422Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M311 484V528M285 530H337" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M375 422H491C491 464 457 484 433 484C409 484 375 464 375 422Z" fill="#C9485A"></path><path d="M378 435H488C488 464 457 484 433 484C409 484 378 464 378 435Z" fill="#FFD02E"></path><path d="M375 422H491C491 464 457 484 433 484C409 484 375 464 375 422Z" fill="none" stroke="#FBF8F0" stroke-width="4"></path><path d="M433 484V528M407 530H459" stroke="#FBF8F0" stroke-width="5" stroke-linecap="round"></path><path d="M250 2L261 32L293 33L268 53L277 84L250 66L223 84L232 53L207 33L239 32Z" fill="#F4C552"></path></svg>
+<h1>Auguri Terenzio!</h1>
+<p class="lead">Il gioco della festa: prova i cocktail del menù, supera le sfide e scala la classifica. Si può vincere anche senza bere.</p>
+<label class="f">Il tuo nome<input id="gn" maxlength="16" autocomplete="off" placeholder="Come ti chiamano tutti"></label>
+<label class="ck"><input type="checkbox" id="gd"><span>Stasera guido: niente alcol e parto con 30 punti</span></label>
+<button class="b" id="gg">Entra nel gioco</button><button class="b gh" id="gm">Guarda solo il menù</button>
+<div id="go"></div></div></div>
+<script src="mqtt.min.js"></script>
+<script>
+{
+const MENU=[{"id":"aperol-spritz","n":"Aperol Spritz","g":"Spritz","i":[{"q":"3","n":"prosecco","c":"#F5E08C","f":3},{"q":"2","n":"Aperol","c":"#F4511E","f":2},{"q":"1","n":"soda","c":"#A9D8F0","f":1}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 3 misurini di prosecco, poi 2 di Aperol, poi 1 di soda.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"campari-spritz","n":"Campari Spritz","g":"Spritz","i":[{"q":"3","n":"prosecco","c":"#F5E08C","f":3},{"q":"2","n":"Campari","c":"#D3122F","f":2},{"q":"1","n":"soda","c":"#A9D8F0","f":1}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 3 misurini di prosecco, poi 2 di Campari, poi 1 di soda.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"malibu-spritz","n":"Malibu Spritz","g":"Spritz","i":[{"q":"1½","n":"Malibu","c":"#FFFFFF","f":1.5},{"q":"3","n":"prosecco","c":"#F5E08C","f":3},{"q":"1","n":"soda","c":"#A9D8F0","f":1}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di Malibu, poi 3 di prosecco, poi 1 di soda.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"garibaldi-spritz","n":"Garibaldi Spritz","g":"Spritz","i":[{"q":"1","n":"Campari","c":"#D3122F","f":1},{"q":"2","n":"succo d'arancia","c":"#FF9F2E","f":2},{"q":"3","n":"prosecco","c":"#F5E08C","f":3}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1 misurino di Campari, poi 2 di succo d'arancia, poi 3 di prosecco.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"mimosa","n":"Mimosa","g":"Spritz","i":[{"q":"2½","n":"succo d'arancia","c":"#FF9F2E","f":2.5},{"q":"2½","n":"prosecco","c":"#F5E08C","f":2.5}],"s":["Raffredda bene succo e prosecco: qui il ghiaccio non va.","Versa 2½ misurini di succo d'arancia in un calice.","Inclina il bicchiere e aggiungi piano 2½ misurini di prosecco. Non girare."],"sl":"","ice":0,"sh":0},{"id":"rosso-forte","n":"Rosso Forte","g":"Spritz","i":[{"q":"1","n":"gin","c":"#8CCBB5","f":1},{"q":"1","n":"Campari","c":"#D3122F","f":1},{"q":"2","n":"prosecco","c":"#F5E08C","f":2}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1 misurino di gin, poi 1 di Campari, poi 2 di prosecco.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"gin-tonic","n":"Gin Tonic","g":"Tonica","i":[{"q":"1½","n":"gin","c":"#8CCBB5","f":1.5},{"q":"4","n":"tonica","c":"#7FAEF2","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di gin, poi 4 di tonica.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"vodka-tonic","n":"Vodka Tonic","g":"Tonica","i":[{"q":"1½","n":"vodka","c":"#B4BFD3","f":1.5},{"q":"4","n":"tonica","c":"#7FAEF2","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di vodka, poi 4 di tonica.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"malibu-tonic","n":"Malibu Tonic","g":"Tonica","i":[{"q":"1½","n":"Malibu","c":"#FFFFFF","f":1.5},{"q":"4","n":"tonica","c":"#7FAEF2","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di Malibu, poi 4 di tonica.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"campari-tonic","n":"Campari Tonic","g":"Tonica","i":[{"q":"1½","n":"Campari","c":"#D3122F","f":1.5},{"q":"4","n":"tonica","c":"#7FAEF2","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di Campari, poi 4 di tonica.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"aperol-tonic","n":"Aperol Tonic","g":"Tonica","i":[{"q":"2","n":"Aperol","c":"#F4511E","f":2},{"q":"3","n":"tonica","c":"#7FAEF2","f":3}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 2 misurini di Aperol, poi 3 di tonica.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"pina-vodka","n":"Piña Vodka","g":"Ananas","i":[{"q":"1","n":"vodka","c":"#B4BFD3","f":1},{"q":"1","n":"Malibu","c":"#FFFFFF","f":1},{"q":"4","n":"succo d'ananas","c":"#FFD02E","f":4}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1 misurino di vodka, poi 1 di Malibu, poi 4 di succo d'ananas.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker."],"sl":"","ice":1,"sh":1},{"id":"malibu-ananas","n":"Malibu Ananas","g":"Ananas","i":[{"q":"1½","n":"Malibu","c":"#FFFFFF","f":1.5},{"q":"4","n":"succo d'ananas","c":"#FFD02E","f":4}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di Malibu, poi 4 di succo d'ananas.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker."],"sl":"","ice":1,"sh":1},{"id":"vodka-ananas","n":"Vodka Ananas","g":"Ananas","i":[{"q":"1½","n":"vodka","c":"#B4BFD3","f":1.5},{"q":"4","n":"succo d'ananas","c":"#FFD02E","f":4}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di vodka, poi 4 di succo d'ananas.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker."],"sl":"","ice":1,"sh":1},{"id":"gin-ananas","n":"Gin Ananas","g":"Ananas","i":[{"q":"1½","n":"gin","c":"#8CCBB5","f":1.5},{"q":"4","n":"succo d'ananas","c":"#FFD02E","f":4},{"q":"+","n":"poco limone","c":"#F4F04A","f":0.25}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di gin, poi 4 di succo d'ananas, poi una spruzzata di limone.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":1},{"id":"jungle-jager","n":"Jungle Jäger","g":"Ananas","i":[{"q":"1½","n":"Jägermeister","c":"#4A1F12","f":1.5},{"q":"3","n":"succo d'ananas","c":"#FFD02E","f":3},{"q":"+","n":"poco limone","c":"#F4F04A","f":0.25}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di Jägermeister, poi 3 di succo d'ananas, poi una spruzzata di limone.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":1},{"id":"malibu-sunset","n":"Malibu Sunset","g":"Ananas","i":[{"q":"1½","n":"Malibu","c":"#FFFFFF","f":1.5},{"q":"2","n":"succo d'ananas","c":"#FFD02E","f":2},{"q":"2","n":"succo d'arancia","c":"#FF9F2E","f":2},{"q":"+","n":"goccio di Campari","c":"#D3122F","f":0.5}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di Malibu, 2 di succo d'ananas e 2 di succo d'arancia.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo.","Versa un goccio di Campari alla fine e non girare più: fa la sfumatura.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1},{"id":"vodka-orange","n":"Vodka Orange","g":"Arancia","i":[{"q":"1½","n":"vodka","c":"#B4BFD3","f":1.5},{"q":"3","n":"succo d'arancia","c":"#FF9F2E","f":3}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di vodka, poi 3 di succo d'arancia.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1},{"id":"gin-orange","n":"Gin Orange","g":"Arancia","i":[{"q":"1½","n":"gin","c":"#8CCBB5","f":1.5},{"q":"3","n":"succo d'arancia","c":"#FF9F2E","f":3}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di gin, poi 3 di succo d'arancia.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1},{"id":"garibaldi","n":"Garibaldi","g":"Arancia","i":[{"q":"1½","n":"Campari","c":"#D3122F","f":1.5},{"q":"4","n":"succo d'arancia","c":"#FF9F2E","f":4}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1½ misurini di Campari, poi 4 di succo d'arancia.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1},{"id":"beermosa","n":"Beermosa","g":"Arancia","i":[{"q":"⅔","n":"birra","c":"#E5A823","f":4},{"q":"⅓","n":"succo d'arancia","c":"#FF9F2E","f":2}],"s":["Birra e succo devono essere già freddi: niente ghiaccio.","Riempi il bicchiere di birra per due terzi, tenendolo inclinato.","Completa con il succo d'arancia.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":0,"sh":0},{"id":"campari-soda","n":"Campari Soda","g":"Lunghi","i":[{"q":"1½","n":"Campari","c":"#D3122F","f":1.5},{"q":"4","n":"soda","c":"#A9D8F0","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di Campari, poi 4 di soda.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":0},{"id":"vodka-soda","n":"Vodka Soda","g":"Lunghi","i":[{"q":"1½","n":"vodka","c":"#B4BFD3","f":1.5},{"q":"4","n":"soda","c":"#A9D8F0","f":4},{"q":"+","n":"poco limone","c":"#F4F04A","f":0.25}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di vodka, poi 4 di soda, poi una spruzzata di limone.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"malibu-cola","n":"Malibu Cola","g":"Lunghi","i":[{"q":"1½","n":"Malibu","c":"#FFFFFF","f":1.5},{"q":"4","n":"Coca-Cola","c":"#8A4526","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di Malibu, poi 4 di Coca-Cola.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"jager-cola","n":"Jäger Cola","g":"Lunghi","i":[{"q":"1½","n":"Jägermeister","c":"#4A1F12","f":1.5},{"q":"4","n":"Coca-Cola","c":"#8A4526","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di Jägermeister, poi 4 di Coca-Cola.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"vodka-cola","n":"Vodka Cola","g":"Lunghi","i":[{"q":"1½","n":"vodka","c":"#B4BFD3","f":1.5},{"q":"4","n":"Coca-Cola","c":"#8A4526","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di vodka, poi 4 di Coca-Cola.","Gira piano una volta sola, così restano le bollicine.","Aggiungi una fetta di limone."],"sl":"#E8D21D","ice":1,"sh":0},{"id":"spaghett","n":"Spaghett","g":"Lunghi","i":[{"q":"1","n":"Peroni fredda","c":"#E5A823","f":7},{"q":"1","n":"misurino di Aperol","c":"#F4511E","f":1},{"q":"+","n":"poco limone","c":"#F4F04A","f":0.25}],"s":["Apri una Peroni ben fredda e bevi due sorsi, per fare spazio.","Versa nella bottiglia 1 misurino di Aperol, piano.","Spremi dentro uno spicchio piccolo di limone.","Non shakerare: la birra esce tutta."],"sl":"#E8D21D","ice":0,"sh":0},{"id":"tramonto","n":"Tramonto","g":"Arancia","i":[{"q":"1","n":"gin","c":"#8CCBB5","f":1},{"q":"1","n":"Aperol","c":"#F4511E","f":1},{"q":"2","n":"succo d'arancia","c":"#FF9F2E","f":2},{"q":"½","n":"succo di limone","c":"#F4F04A","f":0.5}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1 misurino di gin, poi 1 di Aperol, poi 2 di succo d'arancia, poi ½ di succo di limone.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1},{"id":"giungla-rossa","n":"Giungla Rossa","g":"Ananas","i":[{"q":"1","n":"vodka","c":"#B4BFD3","f":1},{"q":"1","n":"Campari","c":"#D3122F","f":1},{"q":"3","n":"succo d'ananas","c":"#FFD02E","f":3}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 1 misurino di vodka, poi 1 di Campari, poi 3 di succo d'ananas.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo, non quello dello shaker.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1},{"id":"jagerbomb","n":"Jägerbomb","g":"Red Bull","i":[{"q":"½","n":"lattina di Red Bull","c":"#E5A823","f":4},{"q":"1","n":"Jägermeister","c":"#4A1F12","f":1}],"s":["Versa mezza lattina di Red Bull fredda nel bicchiere.","Riempi uno shottino con 1 misurino di Jägermeister.","Al brindisi versa lo shot nel bicchiere e bevi. Uno a testa e basta."],"sl":"","ice":0,"sh":0},{"id":"vodka-red-bull","n":"Vodka Red Bull","g":"Red Bull","i":[{"q":"1½","n":"vodka","c":"#B4BFD3","f":1.5},{"q":"½","n":"lattina di Red Bull","c":"#E5A823","f":4}],"s":["Riempi il bicchiere di ghiaccio fino all'orlo.","Versa 1½ misurini di vodka.","Aggiungi mezza lattina di Red Bull ben fredda. Uno a testa e basta."],"sl":"","ice":1,"sh":0},{"id":"tropicale-analcolico","n":"Tropicale analcolico","g":"Ananas","i":[{"q":"3","n":"succo d'ananas","c":"#FFD02E","f":3},{"q":"2","n":"succo d'arancia","c":"#FF9F2E","f":2},{"q":"+","n":"tonica a riempire","c":"#7FAEF2","f":2}],"s":["Riempi lo shaker di ghiaccio per due terzi.","Versa 3 misurini di succo d'ananas e 2 di succo d'arancia.","Chiudi bene e shakera forte per 10-12 secondi.","Filtra nel bicchiere su ghiaccio nuovo.","Riempi con la tonica: mai nello shaker.","Aggiungi una fetta d'arancia."],"sl":"#F07A12","ice":1,"sh":1,"na":1},{"id":"acqua","n":"Acqua","g":"Analcolici","i":[{"q":"1","n":"bicchiere pieno","c":"#A9D8F0","f":5}],"s":["Prendi un bicchiere, riempilo e bevilo tutto. Il trucco dei professionisti."],"sl":"","ice":0,"sh":0,"w":1}];
+const SF=[
+['Occhi negli occhi','Fai un brindisi con tre persone guardandole negli occhi. Va bene anche l\'acqua.',10],['Barman per un giro','Prepara un cocktail del menù per qualcun altro, seguendo le istruzioni.',15],['Selfie in cinque','Fatti un selfie con almeno cinque persone.',15],['Regalo orribile','Racconta il peggior regalo di Natale che hai ricevuto.',10],['Coro natalizio','Canta un ritornello di Natale davanti ad almeno tre persone.',15],['Angelo dell\'acqua','Porta un bicchiere d\'acqua a tre persone.',15],['Naso fino','A occhi chiusi, riconosci dall\'odore due bottiglie del bar.',15],['In pista','Convinci a ballare qualcuno che non voleva.',10],['Elfo delle pulizie','Raccogli e butta cinque bicchieri usati.',15],['Lo scambio','Scambia un accessorio con qualcuno per dieci minuti.',10],['Poeta di Natale','Parla solo in rima per un minuto.',15],['Film muto','Fai indovinare un film di Natale solo con i gesti.',15],['DJ per una canzone','Scegli una canzone e fai ballare almeno tre persone.',10],['Tutti in posa','Organizza una foto di gruppo con il festeggiato al centro.',20],['Tre complimenti','Fai un complimento sincero a tre persone diverse.',10],['Stesso mese','Trova qualcuno nato nel tuo stesso mese.',10],['Buoni propositi','Dichiara ad alta voce il tuo proposito per il 2027.',10],['Imitatore','Imita uno degli invitati finché gli altri non capiscono chi è.',15],['Morra di Natale','Vinci a sasso, carta, forbice contro tre persone diverse.',15],['Aneddoto su Terenzio','Racconta agli altri un aneddoto sul festeggiato che non conoscono.',15],['Auguri originali','Fai gli auguri a Terenzio in una lingua che non è l\'italiano.',10],['Faccia nuova','Parla cinque minuti con qualcuno che non conoscevi.',15],['Tutti a casa sani','Organizza il passaggio a casa di qualcuno con chi non ha bevuto.',20],['Statua di neve','Resta immobile per un minuto mentre gli altri provano a farti ridere.',15]
+].map(([n,d,p],i)=>({id:'m'+i,n,d,p}));
+const DM=Object.fromEntries(MENU.map(d=>[d.id,d])),SM=Object.fromEntries(SF.map(s=>[s.id,s]));
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PR=location.search.includes('prova')?'prova-':'',ROOT='brindisi-festa-v1/'+PR+'terenzio-23dic/s/';
+const BROKERS=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const CD=20*60e3,MAXA=5,NQ=10;
+let me=ls.get(PR+'bf:me',null),others=ls.get(PR+'bf:others',{}),flt='Tutti',conns=[],cur=null,qz=null;
+const S=()=>{const o={};for(const[k,v]of Object.entries(others))if(ok(v)&&!v.removed)o[k]=v;if(me)o[me.id]=me;return o};
+const ok=v=>v&&typeof v==='object'&&(v.removed||(typeof v.name==='string'&&Array.isArray(v.logs)&&v.logs.every(l=>l&&typeof l.id==='string'&&l.t>0)&&v.done&&v.votes&&v.quiz));
+
+/* punteggio: ricalcolato sempre dai dati, uguale su tutti i telefoni */
+function score(p){const r={p:p.drv?30:0,pt:{},seen:new Set(),alc:0,next:0,nw:0,sf:0,q:0,wat:0};let la=-1e15,lw=-1e15,rb=0;
+ for(const l of p.logs.slice().sort((a,b)=>a.t-b.t)){const d=DM[l.id];if(!d)continue;let v=0;
+  if(d.w){r.wat++;if(l.t-lw>=CD){v=5;lw=l.t}}
+  else if(d.na){if(l.t-lw>=CD){v=r.seen.has(d.id)?5:10;lw=l.t}}
+  else{if(!p.drv&&!r.seen.has(d.id)&&r.alc<MAXA&&!(d.g==='Red Bull'&&rb)&&l.t-la>=CD){v=10;la=l.t;r.alc++}if(d.g==='Red Bull')rb=1}
+  r.seen.add(d.id);r.pt[l.t]=v;r.p+=v}
+ for(const k in p.done)if(SM[k]){r.p+=SM[k].p;r.sf++}
+ for(const k in p.votes)if(DM[k]&&r.seen.has(k))r.p+=2;
+ for(const k of Object.keys(p.quiz).slice(0,NQ))if(p.quiz[k]===1){r.p+=5;r.q++}
+ r.next=la+CD;r.nw=lw+CD;r.rb=rb;return r}
+const why=(d,r)=>{const n=Date.now(),m=t=>Math.ceil((t-n)/6e4);
+ if(d.w||d.na)return r.nw>n?[0,`I prossimi punti per acqua o analcolico tra ${m(r.nw)} min.`]:[d.w||r.seen.has(d.id)?5:10,''];
+ if(me.drv)return[-1,'Stasera guidi: gli alcolici sono bloccati.'];
+ if(r.seen.has(d.id))return[0,'L\'hai già provato: niente altri punti.'];
+ if(d.g==='Red Bull'&&r.rb)return[0,'Con la Red Bull uno a testa: niente altri punti.'];
+ if(r.alc>=MAXA)return[0,'Hai già preso i punti di 5 cocktail. Da qui si sale con sfide, quiz e acqua.'];
+ if(r.next>n)return[0,`Vai piano: il prossimo cocktail dà punti tra ${m(r.next)} min.`];return[10,'']};
+
+/* rete: tutti sui tre server, ognuno ripubblica se stesso ogni tanto */
+const pub=(k,id,s)=>{if(k.ok)try{k.c.publish(ROOT+id,JSON.stringify(s),{retain:true,qos:1})}catch(e){}};
+const publish=()=>{if(me)conns.forEach(k=>pub(k,me.id,me))};
+let pT,cT,rT;const save=()=>{me.v=Math.max(Date.now(),(me.v||0)+1);ls.set(PR+'bf:me',me);clearTimeout(pT);pT=setTimeout(publish,300);render()};
+function net(){const n=conns.filter(k=>k.ok).length;$('#net').textContent=n?`In linea, ${Object.keys(S()).length} in gioco`:'Mi collego… intanto puoi giocare, i punti restano salvati'}
+function connect(){if(!window.mqtt)return;conns=BROKERS.map(u=>{const k={ok:false,seen:new Set()};const c=k.c=mqtt.connect(u,{clientId:'bf_'+Math.random().toString(36).slice(2),clean:true,connectTimeout:15000,reconnectPeriod:5000,keepalive:30});
+ c.on('connect',()=>{k.ok=true;k.seen.clear();c.subscribe(ROOT+'+',{qos:1});if(me)pub(k,me.id,me);clearTimeout(k.t);
+  k.t=setTimeout(()=>{for(const[id,s]of Object.entries(others))if(!k.seen.has(id)&&ok(s))pub(k,id,s)},9000+Math.random()*20000);net()});
+ c.on('close',()=>{k.ok=false;net()});c.on('error',()=>{});c.on('message',(t,b)=>inc(k,t.slice(ROOT.length),String(b)));return k})}
+function inc(k,id,raw){k.seen.add(id);let s;try{s=JSON.parse(raw)}catch(e){return}if(!ok(s))return;const v=+s.v||0;
+ if(me&&id===me.id){if(v>(me.v||0)){if(s.removed){save();return}me=Object.assign(s,{id});ls.set(PR+'bf:me',me);later()}return}
+ const c=others[id];if(c&&(+c.v||0)>=v)return;others[id]=s;clearTimeout(cT);cT=setTimeout(()=>ls.set(PR+'bf:others',others),500);later()}
+const later=()=>{clearTimeout(rT);rT=setTimeout(()=>{render();if(!me)old()},250)};
+
+/* disegni */
+const COL=['#c9203a','#2b6fa8','#a8701a','#2e8a5c','#8e44ad','#c24a80','#0f8585','#b8541c','#5b6ee1','#667a20'];
+const av=(id,n)=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return`<span class="av" style="background:${COL[h%COL.length]}">${esc(n.trim().split(/\s+/).map(w=>[...w][0]).join('').slice(0,2).toUpperCase())}</span>`};
+const gl=(d,b)=>`<div class="gl ${b?'big':''}" aria-hidden="true"><i></i><u>${d.i.map(x=>`<span style="flex:${x.f} 0 0;background:${x.c}"></span>`).join('')}</u>${d.ice?'<s style="left:14px;top:16px;transform:rotate(14deg)"></s><s style="left:30px;top:29px;transform:rotate(-18deg)"></s>':''}${d.sl?`<em style="border-color:${d.sl}"></em>`:''}</div>`;
+$('#snow').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${i*97%400}" cy="${i*61%190}" r="${1+i%3*.7}" fill="#fff" opacity="${.35+i%4*.12}"/>`).join('');
+$('#lights').innerHTML='<path d="M0 6'+Array.from({length:8},(_,k)=>` Q${k*50+25} 28 ${k*50+50} 6`).join('')+'" fill="none" stroke="#08241b" stroke-width="3"/>'+Array.from({length:8},(_,k)=>`<rect x="${k*50+21}" y="14" width="8" height="7" fill="#08241b"/><ellipse cx="${k*50+25}" cy="30" rx="7" ry="10" fill="${['#f0384f','#f4c552','#6fc3f0','#fbf8f0'][k%4]}"/>`).join('');
+
+/* schermate */
+const GR=['Tutti','Spritz','Tonica','Shaker','Ananas','Arancia','Lunghi','Red Bull','Analcolici'];
+$('#chips').innerHTML=GR.map(g=>`<button data-g="${g}">${g}</button>`).join('');
+const inG=d=>flt==='Tutti'||(flt==='Shaker'?d.sh:flt==='Analcolici'?(d.na||d.w):d.g===flt);
+const rank=()=>Object.entries(S()).map(([id,p])=>({id,n:p.name,d:p.drv,r:score(p)})).sort((a,b)=>b.r.p-a.r.p||a.n.localeCompare(b.n,'it'));
+const when=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'});
+const hash=s=>{let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+const order=(a,k)=>a.slice().sort((x,y)=>hash(k+x.id)-hash(k+y.id));
+function render(){net();const r=me?score(me):null,rk=rank();
+ $('#me').innerHTML=me?`<span class="p">${r.p}</span><div>${esc(me.name)}, ${rk.findIndex(x=>x.id===me.id)+1}° su ${rk.length}${me.drv?', guidatore':''}<br>${r.seen.size} provati, ${r.sf} ${r.sf===1?'sfida':'sfide'}, ${r.q} quiz</div>`:'<button class="b" data-join>Entra nel gioco</button>';
+ document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.g===flt));
+ $('#dl').innerHTML=MENU.filter(inG).map(d=>`<button class="d" data-d="${d.id}">${r&&r.seen.has(d.id)&&!d.w?'<span class="ok">Provato</span>':''}${gl(d)}<h3>${d.n}</h3><small>${d.i.map(x=>x.n).join(', ')}</small></button>`).join('');
+ if(me){const skip=me.skip||[],left=order(SF.filter(s=>!me.done[s.id]),me.id).sort((a,b)=>skip.indexOf(a.id)-skip.indexOf(b.id)),qn=Object.keys(me.quiz).length;
+  $('#quizp').innerHTML=`<h3>Che cocktail è?</h3><p>Guarda il bicchiere e indovina, in 15 secondi. Ogni risposta giusta vale 5 punti.</p><button class="b" id="qb" ${qn>=NQ?'disabled':''}>${qn>=NQ?`Quiz finito: ${r.q} giuste su ${NQ}`:`Gioca, domanda ${qn+1} di ${NQ}`}</button>`;
+  $('#sfn').textContent=left.length?'Tre sfide alla volta, sulla fiducia: segnale solo se le hai fatte davvero.':'Hai finito tutte le sfide. Leggenda.';
+  $('#sf').innerHTML=left.slice(0,3).map(s=>`<div class="cd"><span class="pt">+${s.p}</span><h3>${s.n}</h3><p>${s.d}</p><div class="rw"><button class="b red" data-ok="${s.id}">Fatta</button><button class="b gh" data-sk="${s.id}">Cambia</button></div></div>`).join('');
+  const dn=SF.filter(s=>me.done[s.id]);$('#sfd').innerHTML=dn.length?`<h2>Superate</h2>`+dn.map(s=>`<div class="row"><span class="n">${s.n}</span><b>+${s.p}</b></div>`).join(''):''
+ }else{$('#quizp').innerHTML='<h3>Vuoi giocare?</h3><p>Entra per sbloccare quiz e sfide.</p><button class="b" data-join>Entra nel gioco</button>';$('#sf').innerHTML=$('#sfd').innerHTML=$('#sfn').innerHTML=''}
+ const top=rk.filter(x=>x.r.p>0).slice(0,3);
+ $('#pod').innerHTML=top.length?[1,0,2].map(i=>top[i]?`<div>${av(top[i].id,top[i].n)}<span>${esc(top[i].n)}</span><div class="k" style="height:${[104,78,62][i]}px;background:${['#f4c552','#d5dde0','#d39a62'][i]};color:#08241b">${i+1}<small>${top[i].r.p} punti</small></div></div>`:'<div></div>').join(''):'';
+ $('#bd').innerHTML=rk.length?rk.map((x,i)=>`<div class="row ${me&&x.id===me.id?'my':''}"><span class="x">${i+1}</span>${av(x.id,x.n)}<span class="n">${esc(x.n)}<small>${x.d?'Guida, ':''}${x.r.sf} ${x.r.sf===1?'sfida':'sfide'}, ${x.r.q} quiz, ${x.r.wat} ${x.r.wat===1?'acqua':'acque'}</small></span><b>${x.r.p}</b></div>`).join(''):'<div class="emp">Ancora nessuno in gioco.</div>';
+ const vt={};for(const p of Object.values(S()))for(const[k,v]of Object.entries(p.votes))if(DM[k]&&v>=1&&v<=5){(vt[k]=vt[k]||[]).push(+v)}
+ const vr=Object.entries(vt).map(([k,a])=>({d:DM[k],n:a.length,m:a.reduce((x,y)=>x+y,0)/a.length})).sort((a,b)=>b.m-a.m||b.n-a.n);
+ $('#cb').innerHTML=vr.length?vr.slice(0,10).map((x,i)=>`<div class="row"><span class="x">${i+1}</span><span class="n">${x.d.n}<small>${x.n} ${x.n===1?'voto':'voti'}</small></span><b>${x.m.toFixed(1).replace('.',',')} ★</b></div>`).join(''):'<div class="emp">Nessun voto. Prova un cocktail e dagli le stelle.</div>';
+ const ev=[];for(const[id,p]of Object.entries(S())){for(const l of p.logs)if(DM[l.id])ev.push([l.t,id,p.name,DM[l.id].w?'beve acqua':'prova '+DM[l.id].n,id===(me&&me.id)?l.t:0]);for(const[k,t]of Object.entries(p.done))if(SM[k])ev.push([+t,id,p.name,'supera la sfida “'+SM[k].n+'”',0])}
+ ev.sort((a,b)=>b[0]-a[0]);$('#fd').innerHTML=ev.length?ev.slice(0,50).map(e=>`<div class="row">${av(e[1],e[2])}<span class="n">${esc(e[2])} ${e[3]}<small>${when(e[0])}</small></span>${e[4]?`<button data-rm="${e[4]}" style="min-height:44px;color:var(--o);font-weight:700">Togli</button>`:''}</div>`).join(''):'<div class="emp">Qui compare tutto quello che succede alla festa.</div>'}
+
+function toast(t,b,fn){const e=$('#to');e.children[0].textContent=t;e.children[1].textContent=b||'';e.children[1].onclick=()=>{fn&&fn();e.classList.remove('on')};e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),b?5000:3200)}
+const X='<button class="ic" data-x aria-label="Chiudi">✕</button>';
+function sheet(h){$('#sh').innerHTML=h;$('#sh').scrollTop=0;$('#sh').classList.add('on');$('#scr').classList.add('on')}
+function close(){$('#sh').classList.remove('on');$('#scr').classList.remove('on');cur=null;if(qz)answer(-1);clearInterval(tk)}
+function drinkSheet(id,keep){const d=DM[id];cur=id;const st=$('#sh').scrollTop,r=me&&score(me),w=me&&why(d,r),v=me&&me.votes[id]||0;
+ sheet(`<div class="t"><h2>${d.n}</h2>${X}</div><div style="display:flex;align-items:flex-start">${gl(d,1)}<ul class="ing">${d.i.map(x=>`<li><i style="background:${x.c}"></i><b>${x.q}</b><span>${x.n}</span></li>`).join('')}${d.w?'':'<li><small>1 = un misurino, la parte piccola piena (3 cl)</small></li>'}</ul></div>
+ <div class="how"><h3>Come si prepara</h3><ol>${d.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+ ${me?`<button class="b" id="dr" ${w[0]<0?'disabled':''}>${d.w?'Ho bevuto un bicchiere d\'acqua':'L\'ho provato'}${w[0]>0?`, +${w[0]} punti`:''}</button><p class="hint">${w[1]||(d.w||d.na?'':'Basta un assaggio: dividetelo e vale per tutti.')}</p>
+ ${!d.w&&r.seen.has(id)?`<div class="st"><span>Quante stelle?${v?'':' (+2)'}</span>${[1,2,3,4,5].map(n=>`<button data-v="${n}" class="${n<=v?'on':''}" aria-label="${n} stelle">★</button>`).join('')}</div>`:''}`:'<button class="b" data-join>Entra nel gioco</button>'}`);if(keep)$('#sh').scrollTop=st}
+let tk;function quiz(){const left=order(MENU.filter(d=>!d.w&&!me.quiz[d.id]&&me.quiz[d.id]!==0),me.id+'q');const d=left[0];
+ const key=x=>x.i.map(y=>y.n+y.q).join();const alt=order(MENU.filter(x=>!x.w&&x.id!==d.id&&key(x)!==key(d)),d.id+me.id).sort((a,b)=>(b.g===d.g)-(a.g===d.g)).slice(0,3);
+ qz={d,t:Date.now()};sheet(`<div class="t"><h2>Che cocktail è?</h2>${X}</div><div style="display:flex">${gl(d,1)}<ul class="ing">${d.i.map((x,k)=>`<li><i style="background:${x.c}"></i><span>${k===d.i.length-1?'???':x.n}</span></li>`).join('')}</ul></div><div class="tm"><i id="tb" style="width:100%"></i></div><div class="qo">${order([d,...alt],d.id).map(x=>`<button data-q="${x.id}">${x.n}</button>`).join('')}</div><div id="qr"></div>`);
+ clearInterval(tk);tk=setInterval(()=>{if(!qz)return clearInterval(tk);const f=1-(Date.now()-qz.t)/15000;const b=$('#tb');if(b)b.style.width=Math.max(0,f*100)+'%';if(f<=0)answer(0)},100)}
+function answer(id){const d=qz.d;qz=null;clearInterval(tk);const y=id===d.id;me.quiz[d.id]=y?1:0;save();if(id===-1)return;
+ document.querySelectorAll('[data-q]').forEach(b=>{b.disabled=true;if(b.dataset.q===d.id)b.className='y';else if(b.dataset.q===id)b.className='no'});
+ const more=Object.keys(me.quiz).length<NQ;$('#qr').innerHTML=`<p style="font-weight:700;font-size:18px;margin:16px 0">${y?'Giusto! +5 punti':(id?'No, era ':'Tempo scaduto, era ')+d.n}</p>${more?'<button class="b" id="qb">Prossima</button>':'<button class="b" data-x>Quiz finito</button>'}`}
+function info(){const list=Object.entries(others).filter(([,p])=>ok(p)&&!p.removed);
+ sheet(`<div class="t"><h2>Come si gioca</h2>${X}</div><ul class="rules"><li><b>Cocktail nuovo:</b> +10. Contano i primi 5, uno ogni 20 minuti. Basta un assaggio.</li><li><b>Acqua:</b> +5 ogni 20 minuti. <b>Tropicale analcolico:</b> +10 la prima volta.</li><li><b>Sfide:</b> da 10 a 20 punti l'una.</li><li><b>Quiz:</b> +5 a risposta giusta, 10 domande.</li><li><b>Stelle</b> a un cocktail provato: +2.</li><li><b>Chi guida</b> parte con 30 punti e non beve alcol.</li></ul>
+ <p class="note">Bere di più non fa vincere: la classifica si scala con sfide e quiz. Se qualcuno sta male non lasciatelo solo e chiamate il 112.</p>
+ ${me?`<label class="f">Il tuo nome<input id="nn" maxlength="16" value="${esc(me.name)}"></label>${me.drv||!me.logs.some(l=>DM[l.id]&&!DM[l.id].w&&!DM[l.id].na)?`<label class="ck"><input type="checkbox" id="nd" ${me.drv?'checked':''}><span>Stasera guido</span></label>`:''}<button class="b" id="ns">Salva</button>`:''}
+ ${me&&list.length?`<h2 style="margin-top:26px">Togli un doppione</h2>`+list.map(([id,p])=>`<div class="row">${av(id,p.name)}<span class="n">${esc(p.name)}</span><button data-del="${esc(id)}" style="min-height:44px;color:var(--o);font-weight:700">Togli</button></div>`).join(''):''}`)}
+function old(){const l=Object.entries(others).filter(([,p])=>ok(p)&&!p.removed);$('#go').innerHTML=l.length?'<p style="font-weight:700;margin:22px 0 4px">Eri già dentro? Tocca il tuo nome</p>'+l.map(([id,p])=>`<button class="row" data-ad="${esc(id)}" style="border-color:#7d081a">${av(id,p.name)}<span class="n">${esc(p.name)}</span></button>`).join(''):''}
+const gate=()=>{close();old();$('#gate').classList.add('on')};
+
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(q('[data-join]'))return gate();if(q('[data-x]')||q('#scr'))return close();
+ if(b=q('nav button')){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.t));scrollTo(0,0);return}
+ if(b=q('[data-g]')){flt=b.dataset.g;return render()}
+ if(b=q('[data-d]'))return drinkSheet(b.dataset.d);
+ if(q('#rand')){const r=me&&score(me);let c=MENU.filter(d=>!d.w&&inG(d));if(me&&(me.drv||r.alc>=MAXA||r.next>Date.now()))c=MENU.filter(d=>d.w||d.na);else if(r){const n=c.filter(d=>!r.seen.has(d.id));if(n.length)c=n}return drinkSheet((c.length?c:MENU)[Math.random()*(c.length||MENU.length)|0].id)}
+ if(q('#dr')){const id=cur,d=DM[id],[p]=why(d,score(me));if(p<0)return;const l={t:Date.now(),id};me.logs.push(l);save();if(d.w)close();else drinkSheet(id,1);toast(p?`${d.n}: +${p} punti`:`${d.n} segnato, senza punti`,'Annulla',()=>{me.logs=me.logs.filter(x=>x.t!==l.t);save();if(cur)drinkSheet(cur,1)});return}
+ if(b=q('[data-v]')){me.votes[cur]=+b.dataset.v;save();return drinkSheet(cur,1)}
+ if(b=q('[data-ok]')){const s=SM[b.dataset.ok];me.done[s.id]=Date.now();save();return toast(`${s.n}: +${s.p} punti`,'Annulla',()=>{delete me.done[s.id];save()})}
+ if(b=q('[data-sk]')){me.skip=(me.skip||[]).filter(x=>x!==b.dataset.sk).concat(b.dataset.sk);return save()}
+ if(q('#qb'))return quiz();if((b=q('[data-q]'))&&qz)return answer(b.dataset.q);
+ if(q('#info'))return info();
+ if(q('#ns')){const n=$('#nn').value.trim();if(n)me.name=n;if($('#nd'))me.drv=$('#nd').checked?1:0;save();close();return toast('Salvato')}
+ if((b=q('[data-rm]'))){me.logs=me.logs.filter(l=>l.t!==+b.dataset.rm);return save()}
+ if(b=q('[data-del]')){if(!b.dataset.c){b.dataset.c=1;b.textContent='Sicuro?';return}const id=b.dataset.del;others[id]={removed:1,v:Date.now()};ls.set(PR+'bf:others',others);conns.forEach(k=>pub(k,id,others[id]));render();return info()}
+ if(q('#gm')){$('#gate').classList.remove('on');return render()}
+ if(b=q('[data-ad]')){const id=b.dataset.ad;me=Object.assign({},others[id],{id});delete others[id];$('#gate').classList.remove('on');save();return toast('Bentornato, '+me.name)}
+ if(q('#gg')){const n=$('#gn').value.trim();if(!n){$('#gn').focus();return toast('Scrivi il tuo nome')}
+  if(Object.values(others).some(p=>ok(p)&&!p.removed&&p.name.toLowerCase()===n.toLowerCase()))return toast('Nome già preso: aggiungi l\'iniziale del cognome');
+  me={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:n,drv:$('#gd').checked?1:0,logs:[],done:{},votes:{},quiz:{},skip:[],v:0};$('#gate').classList.remove('on');save();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+render();connect();if(!me)gate();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();conns.forEach(k=>{if(!k.c.connected)try{k.c.reconnect()}catch(e){}});publish()}});
+setInterval(publish,90000+Math.random()*30000);setInterval(()=>{if(!qz)render()},30000);
+}
+</script>
+</body>
+</html>
