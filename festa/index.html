@@ -128,7 +128,7 @@ const DM=Object.fromEntries(MENU.map(d=>[d.id,d])),SM=Object.fromEntries(SF.map(
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const PR=location.search.includes('prova')?'prova-':'',ROOT='brindisi-festa-v1/'+PR+'terenzio-23dic/s/';
-const BROKERS=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 const CD=20*60e3,MAXA=5,NQ=10;
 let me=ls.get(PR+'bf:me',null),others=ls.get(PR+'bf:others',{}),flt='Tutti',conns=[],cur=null,qz=null;
 const S=()=>{const o={};for(const[k,v]of Object.entries(others))if(ok(v)&&!v.removed)o[k]=v;if(me)o[me.id]=me;return o};
